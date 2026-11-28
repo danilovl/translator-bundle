@@ -19,7 +19,9 @@ class DomainValidator
 
         foreach ($inputDomains as $locale) {
             if (!in_array($locale, $domains)) {
-                throw new InvalidOptionException(sprintf('Allow domain: %s', implode(', ', $domains)));
+                $message = sprintf('Allow domain: %s', implode(', ', $domains));
+
+                throw new InvalidOptionException($message);
             }
         }
     }

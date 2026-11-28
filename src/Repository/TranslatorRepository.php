@@ -73,7 +73,8 @@ class TranslatorRepository extends ServiceEntityRepository
 
         $result = [];
         foreach ($translators as $translator) {
-            $result[$translator['key']] = $translator['value'];
+            $key = $translator['key'];
+            $result[$key] = $translator['value'];
         }
 
         return $result;

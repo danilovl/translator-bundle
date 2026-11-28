@@ -70,7 +70,8 @@ class MigrationToDatabaseCommand
 
         foreach ($locales as $localeItem) {
             foreach ($domains as $domainItem) {
-                $finder->name(sprintf('%s.%s.yaml', $domainItem, $localeItem));
+                $translationFileName = sprintf('%s.%s.yaml', $domainItem, $localeItem);
+                $finder->name($translationFileName);
             }
         }
 

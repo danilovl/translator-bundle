@@ -56,7 +56,8 @@ class ArrayHelper
 
         foreach ($currentArray as $key => $value) {
             if (isset($previousArray[$key]) && $previousArray[$key] !== $value) {
-                $diff[DiffConstant::UPDATE->value][$key] = $value;
+                $updateKey = DiffConstant::UPDATE->value;
+                $diff[$updateKey][$key] = $value;
             }
         }
 

@@ -19,7 +19,9 @@ class LocaleValidator
 
         foreach ($inputLocales as $locale) {
             if (!in_array($locale, $locales)) {
-                throw new InvalidOptionException(sprintf('Allow locale: %s', implode(', ', $locales)));
+                $message = sprintf('Allow locale: %s', implode(', ', $locales));
+
+                throw new InvalidOptionException($message);
             }
         }
     }

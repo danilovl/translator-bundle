@@ -51,7 +51,8 @@ class MigrationSqlTest extends TestCase
 
     public function testFullMigrationQuotesValuesAndKeys(): void
     {
-        $sql = $this->getSql(new FullMigration($this->entityManager, $this->twig));
+        $fullMigration = new FullMigration($this->entityManager, $this->twig);
+        $sql = $this->getSql($fullMigration);
 
         $this->assertStringContainsString("('en', 'quote', 'It\\'s a test', 'messages', NOW())", $sql);
         $this->assertStringContainsString("('en', 'backslash', 'C:\\\\path\\\\', 'messages', NOW())", $sql);
@@ -61,16 +62,18 @@ class MigrationSqlTest extends TestCase
 
     public function testFullMigrationDoesNotHtmlEscape(): void
     {
-        $sql = $this->getSql(new FullMigration($this->entityManager, $this->twig));
+        $fullMigration = new FullMigration($this->entityManager, $this->twig);
+        $sql = $this->getSql($fullMigration);
 
         $this->assertStringContainsString("('en', 'a&b', 'A & B', 'messages', NOW())", $sql);
         $this->assertStringNotContainsString('&amp;', $sql);
         $this->assertStringNotContainsString('&#039;', $sql);
     }
 
-    public function testOnlyNewMigrationFiltersByDomainAndLocale(): void
+    public function testNewMigrationFiltersDomainLocale(): void
     {
-        $sql = $this->getSql(new OnlyNewMigration($this->entityManager, $this->twig));
+        $onlyNewMigration = new OnlyNewMigration($this->entityManager, $this->twig);
+        $sql = $this->getSql($onlyNewMigration);
 
         $this->assertStringContainsString("('en', 'quote', 'It\\'s a test', 'messages', NOW())", $sql);
         $this->assertStringContainsString(
@@ -92,8 +95,9 @@ class MigrationSqlTest extends TestCase
                 'a&b' => 'old & value',
                 'removed' => "it's removed"
             ]);
+        $databaseDiffMigration = new DatabaseDiffMigration($this->entityManager, $this->twig, $repository);
 
-        $sql = $this->getSql(new DatabaseDiffMigration($this->entityManager, $this->twig, $repository));
+        $sql = $this->getSql($databaseDiffMigration);
 
         // unchanged values containing ' or \ must not be detected as updated
         $this->assertStringNotContainsString("`key` = 'quote'", $sql);
@@ -124,8 +128,9 @@ class MigrationSqlTest extends TestCase
                 'a&b' => 'A & B',
                 'nested.key' => 'value'
             ]);
+        $databaseDiffMigration = new DatabaseDiffMigration($this->entityManager, $this->twig, $repository);
 
-        $sql = $this->getSql(new DatabaseDiffMigration($this->entityManager, $this->twig, $repository));
+        $sql = $this->getSql($databaseDiffMigration);
 
         $this->assertSame('', $sql);
     }
