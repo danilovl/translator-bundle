@@ -27,7 +27,8 @@ abstract class BaseMigration
         $this->io = $io;
 
         foreach ($finder as $file) {
-            $io->section('Start sync: ' . $file->getFilename());
+            $section = 'Start sync: ' . $file->getFilename();
+            $io->section($section);
 
             $this->execute($file);
         }
@@ -38,7 +39,8 @@ abstract class BaseMigration
         $this->io = $io;
 
         foreach ($finder as $file) {
-            $io->section('Start dump: ' . $file->getFilename());
+            $section = 'Start dump: ' . $file->getFilename();
+            $io->section($section);
 
             $sql = $this->getSql($file);
             if (empty($sql)) {

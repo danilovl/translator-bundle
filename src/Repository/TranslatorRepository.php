@@ -4,7 +4,7 @@ namespace Danilovl\TranslatorBundle\Repository;
 
 use Danilovl\TranslatorBundle\Entity\Translator;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\Common\Collections\{Order};
+use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\AbstractQuery;
 use Doctrine\Persistence\ManagerRegistry;
 

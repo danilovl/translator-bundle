@@ -8,7 +8,8 @@ class GitHelper
 {
     public static function getShowLatestFileContent(string $filePath): array
     {
-        $command = sprintf('git show %s 2>/dev/null', escapeshellarg('HEAD:' . $filePath));
+        $revisionPath = 'HEAD:' . $filePath;
+        $command = sprintf('git show %s 2>/dev/null', escapeshellarg($revisionPath));
         exec($command, $previousContent);
 
         /** @var array $previousArray */

@@ -34,18 +34,14 @@ readonly class DatabaseLoader implements LoaderInterface
         }
 
         while (true) {
-            $translations = $this->translatorRepository->getByDomainLocale($locale, $domain, $offset, $limit);
+            $translations = $this->translatorRepository->getKeyValue($locale, $domain, $offset, $limit);
             if (empty($translations)) {
                 break;
             }
 
-            foreach ($translations as $translation) {
-                $key = $translation->getKey();
-                $value = $translation->getValue();
-                $domain = $translation->getDomain();
-
-                $messageCatalogue->set($key, $value, $domain);
-                $messageCatalogue->setMetadata($key, $value, $domain);
+            foreach ($translations as $key => $value) {
+                $messageCatalogue->set((string) $key, $value, $domain);
+                $messageCatalogue->setMetadata((string) $key, $value, $domain);
             }
 
             if (count($translations) < $limit) {
@@ -53,10 +49,7 @@ readonly class DatabaseLoader implements LoaderInterface
             }
 
             $offset += $limit;
-            $this->entityManager->clear();
         }
-
-        $this->entityManager->clear();
 
         return $messageCatalogue;
     }

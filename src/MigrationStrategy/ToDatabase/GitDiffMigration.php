@@ -42,8 +42,9 @@ class GitDiffMigration extends BaseMigration
     {
         $locale = TranslationHelper::getLocaleFromFilename($file->getFilename());
 
+        $projectDirPrefix = $this->translatorConfigurationUtil->getKernelProjectDir() . '/';
         $filePath = str_replace(
-            $this->translatorConfigurationUtil->getKernelProjectDir() . '/',
+            $projectDirPrefix,
             '',
             $file->getRealPath()
         );

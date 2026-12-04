@@ -40,7 +40,8 @@ class MigrationSqlTest extends TestCase
         $this->entityManager = $entityManager;
 
         $loader = new FilesystemLoader;
-        $loader->addPath(__DIR__ . '/../../../src/Resources/views', 'Translator');
+        $viewsPath = __DIR__ . '/../../../src/Resources/views';
+        $loader->addPath($viewsPath, 'Translator');
 
         // Same autoescape strategy as TwigBundle default: .html.twig => html escaping
         $this->twig = new Environment($loader, ['autoescape' => 'name']);
@@ -85,16 +86,18 @@ class MigrationSqlTest extends TestCase
 
     public function testDatabaseDiffMigration(): void
     {
+        $previousTranslation = [
+            'quote' => "It's a test",
+            'backslash' => 'C:\\path\\',
+            'injection' => "\\'; DROP TABLE translator; -- ",
+            'a&b' => 'old & value',
+            'removed' => "it's removed"
+        ];
+
         $repository = $this->createStub(TranslatorRepository::class);
         $repository
             ->method('getKeyValue')
-            ->willReturn([
-                'quote' => "It's a test",
-                'backslash' => 'C:\\path\\',
-                'injection' => "\\'; DROP TABLE translator; -- ",
-                'a&b' => 'old & value',
-                'removed' => "it's removed"
-            ]);
+            ->willReturn($previousTranslation);
         $databaseDiffMigration = new DatabaseDiffMigration($this->entityManager, $this->twig, $repository);
 
         $sql = $this->getSql($databaseDiffMigration);
@@ -118,16 +121,18 @@ class MigrationSqlTest extends TestCase
 
     public function testDatabaseDiffMigrationNothingChanged(): void
     {
+        $previousTranslation = [
+            'quote' => "It's a test",
+            'backslash' => 'C:\\path\\',
+            'injection' => "\\'; DROP TABLE translator; -- ",
+            'a&b' => 'A & B',
+            'nested.key' => 'value'
+        ];
+
         $repository = $this->createStub(TranslatorRepository::class);
         $repository
             ->method('getKeyValue')
-            ->willReturn([
-                'quote' => "It's a test",
-                'backslash' => 'C:\\path\\',
-                'injection' => "\\'; DROP TABLE translator; -- ",
-                'a&b' => 'A & B',
-                'nested.key' => 'value'
-            ]);
+            ->willReturn($previousTranslation);
         $databaseDiffMigration = new DatabaseDiffMigration($this->entityManager, $this->twig, $repository);
 
         $sql = $this->getSql($databaseDiffMigration);

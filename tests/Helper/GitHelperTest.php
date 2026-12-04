@@ -16,7 +16,8 @@ class GitHelperTest extends TestCase
     {
         $marker = sys_get_temp_dir() . '/translator-bundle-git-helper-' . uniqid();
 
-        $result = GitHelper::getShowLatestFileContent('messages.en.yaml; touch ' . $marker);
+        $filePath = 'messages.en.yaml; touch ' . $marker;
+        $result = GitHelper::getShowLatestFileContent($filePath);
 
         $this->assertSame([], $result);
         $this->assertFileDoesNotExist($marker);

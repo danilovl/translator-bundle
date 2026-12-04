@@ -105,7 +105,11 @@ class ArrayHelperTest extends TestCase
         yield [
             ['a' => 1, 'b' => 2, 'c' => 3],
             ['a' => 1, 'b' => 5, 'd' => 4],
-            ['update' => ['b' => 2], 'delete' => ['d' => 4], 'insert' => ['c' => 3]]
+            [
+                'update' => ['b' => 2],
+                'delete' => ['d' => 4],
+                'insert' => ['c' => 3]
+            ]
         ];
 
         yield [

@@ -15,6 +15,7 @@ class ArrayHelper
 
         foreach ($array as $key => $value) {
             $newKey = $prefix . ($prefix ? '.' : '') . $key;
+
             if (is_array($value)) {
                 $result = array_merge($result, self::flattenArray($value, $newKey));
             } else {
