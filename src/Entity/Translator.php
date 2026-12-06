@@ -3,7 +3,6 @@
 namespace Danilovl\TranslatorBundle\Entity;
 
 use Danilovl\TranslatorBundle\Repository\TranslatorRepository;
-use DateTime;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -37,8 +36,8 @@ class Translator
     #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE, nullable: false)]
     protected DateTimeImmutable $createdAt;
 
-    #[ORM\Column(name: 'updated_at', type: Types::DATETIME_MUTABLE, nullable: true)]
-    protected ?DateTime $updatedAt = null;
+    #[ORM\Column(name: 'updated_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    protected ?DateTimeImmutable $updatedAt = null;
 
     #[ORM\PrePersist]
     public function timestampAblePrePersist(): void
@@ -49,7 +48,7 @@ class Translator
     #[ORM\PreUpdate]
     public function timestampAblePreUpdate(): void
     {
-        $this->updatedAt = new DateTime;
+        $this->updatedAt = new DateTimeImmutable;
     }
 
     public function getId(): int
@@ -115,7 +114,7 @@ class Translator
         return $this->createdAt;
     }
 
-    public function getUpdatedAt(): ?DateTime
+    public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
     }

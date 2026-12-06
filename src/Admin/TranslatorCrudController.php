@@ -4,8 +4,8 @@ namespace Danilovl\TranslatorBundle\Admin;
 
 use Danilovl\TranslatorBundle\Entity\Translator;
 use Danilovl\TranslatorBundle\Util\TranslatorConfigurationUtil;
-use Doctrine\Common\Collections\Order;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Option\SortOrder;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\{
     TextareaField,
@@ -31,7 +31,7 @@ class TranslatorCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Translator')
             ->setEntityLabelInPlural('Translators')
             ->setSearchFields(['id', 'locale', 'domain', 'key', 'value'])
-            ->setDefaultSort(['id' => Order::Descending->value]);
+            ->setDefaultSort(['id' => SortOrder::DESC]);
     }
 
     public function configureFields(string $pageName): iterable

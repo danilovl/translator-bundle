@@ -2,7 +2,6 @@
 
 namespace Danilovl\TranslatorBundle\Admin;
 
-use Danilovl\TranslatorBundle\Entity\Translator;
 use EasyCorp\Bundle\EasyAdminBundle\Config\{
     Dashboard,
     MenuItem
@@ -34,6 +33,6 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linktoDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkToCrud('Translator', 'fas fa-book', Translator::class);
+        yield MenuItem::linkTo(TranslatorCrudController::class, 'Translator', 'fas fa-book');
     }
 }

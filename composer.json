@@ -21,9 +21,9 @@
     },
     "require": {
         "php": "^8.5",
-        "doctrine/orm": "^3",
+        "doctrine/orm": "^3.7",
         "doctrine/doctrine-bundle": "^3.0",
-        "easycorp/easyadmin-bundle": "^4.27.6",
+        "easycorp/easyadmin-bundle": "^4.29",
         "symfony/console": "^8.0",
         "symfony/event-dispatcher": "^8.0",
         "symfony/framework-bundle": "^8.0",
